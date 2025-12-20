@@ -3,10 +3,10 @@ import { useContext } from "react";
 import { GlobalContext } from "@components/wrapper/global-context.tsx";
 
 export default function ProfileWidget() {
-  const { profile } = useContext(GlobalContext);
+  const { profile, location } = useContext(GlobalContext);
 
   return (
-    <Widget header="Profile">
+    <Widget header="Profile" height={2}>
       <div className="grid grid-cols-2 p-4">
         <p>Name</p>
         <p className="text-end">{profile?.name}</p>
@@ -15,7 +15,7 @@ export default function ProfileWidget() {
         <p>Gold</p>
         <p className="text-end">{profile?.gold}</p>
         <p>Location</p>
-        <p className="text-end">Start Island</p>
+        <p className="text-end">{location?.name}</p>
       </div>
     </Widget>
   );

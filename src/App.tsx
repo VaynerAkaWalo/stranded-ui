@@ -8,6 +8,7 @@ import HeaderSection from "@components/wrapper/header-section.tsx";
 import ProfileWidget from "@components/widgets/profile/profile-widget.tsx";
 import ActionWidget from "@components/widgets/action/action-widget.tsx";
 import EventFeedWidget from "@components/widgets/event/event-feed-widget.tsx";
+import LocationWidget from "./components/widgets/location/location-widget";
 
 const darkTheme = createTheme({
   palette: {
@@ -49,6 +50,7 @@ function Container() {
         <ProfileWidget />
         <ActionWidget />
         <EventFeedWidget eventsToKeep={13} />
+        <LocationWidget />
       </div>
     </div>
   );

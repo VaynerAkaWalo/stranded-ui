@@ -8,7 +8,11 @@ import {
   type Identity,
 } from "@shared/clients/BarricadeClient.ts";
 import { authPath } from "@shared/path-utils.ts";
-import { type Profile, StrandedClient } from "@shared/clients/WilsonClient.ts";
+import {
+  type Location,
+  type Profile,
+  StrandedClient,
+} from "@shared/clients/WilsonClient.ts";
 
 interface WrapperProps {
   children: ReactNode;
@@ -22,6 +26,7 @@ interface GoldChangeEvent {
 export default function GlobalWrapper({ children }: WrapperProps) {
   const [user, setUser] = useState<Identity | null>();
   const [profile, setProfile] = useState<Profile | undefined>();
+  const [location, setLocation] = useState<Location | undefined>();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [eventSource, setEventSource] = useState<EventSource>();
 
@@ -66,6 +71,18 @@ export default function GlobalWrapper({ children }: WrapperProps) {
       new EventSource("/api/v1/profiles/" + profile?.id + "/events"),
     );
   }, [profile?.id]);
+  useEffect(() => {
+    const loadLocation = async () => {
+      if (!profile?.location) {
+        return;
+      }
+
+      const { data } = await StrandedClient.GetLocation(profile.location);
+      setLocation(data);
+    };
+
+    loadLocation();
+  }, [profile?.location]);
 
   useEffect(() => {
     if (!eventSource) {
@@ -96,6 +113,7 @@ export default function GlobalWrapper({ children }: WrapperProps) {
     profile,
     isLoading,
     eventSource,
+    location,
   };
 
   return (

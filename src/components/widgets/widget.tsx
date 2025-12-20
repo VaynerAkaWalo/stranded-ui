@@ -10,6 +10,7 @@ interface WidgetProps {
 const heightStyles: Record<number, string> = {
   1: "row-span-1",
   2: "row-span-2",
+  3: "row-span-3",
 };
 
 const widthStyles: Record<number, string> = {
@@ -25,7 +26,7 @@ export default function Widget({
 }: WidgetProps) {
   return (
     <div
-      className={`rounded-2xl border-2 ${heightStyles[height]} ${widthStyles[width]}`}
+      className={`flex flex-col rounded-2xl border-2 ${heightStyles[height]} ${widthStyles[width]}`}
     >
       <div className="border-b-2 py-2">
         <p className="text-center font-bold">{header}</p>

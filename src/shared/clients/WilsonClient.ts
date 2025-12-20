@@ -6,10 +6,24 @@ export interface Profile {
   name: string;
   level: number;
   gold: number;
+  location: string;
 }
 
 export interface CreateProfile {
   name: string;
+}
+
+export interface Location {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  rewardMultiplier: number;
+  type: string;
+}
+
+export interface GetAllLocationsResponse {
+  items: Location[];
 }
 
 class WilsonClient {
@@ -27,6 +41,18 @@ class WilsonClient {
     request: CreateProfile,
   ): Promise<AxiosPromise<Profile>> => {
     return HTTPClient.post(this.baseUrl + "/v1/profiles", request);
+  };
+
+  public GetLocation = async (
+    locationId: string,
+  ): Promise<AxiosPromise<Location>> => {
+    return HTTPClient.get(this.baseUrl + `/v1/locations/${locationId}`);
+  };
+
+  public GetAllLocations = async (): Promise<
+    AxiosPromise<GetAllLocationsResponse>
+  > => {
+    return HTTPClient.get(this.baseUrl + "/v1/locations");
   };
 }
 

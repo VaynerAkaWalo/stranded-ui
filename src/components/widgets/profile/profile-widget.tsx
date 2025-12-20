@@ -7,7 +7,7 @@ export default function ProfileWidget() {
 
   return (
     <Widget header="Profile">
-      <div className="p-4 grid grid-cols-2">
+      <div className="grid grid-cols-2 p-4">
         <p>Name</p>
         <p className="text-end">{profile?.name}</p>
         <p>Level</p>

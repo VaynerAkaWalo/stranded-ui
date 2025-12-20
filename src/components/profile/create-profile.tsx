@@ -27,8 +27,8 @@ export default function CreateProfile() {
   };
 
   return (
-    <div className="h-screen flex justify-center items-center">
-      <div className="h-1/3 w-1/3 border-2 flex flex-col items-center justify-evenly">
+    <div className="flex h-screen items-center justify-center">
+      <div className="flex h-1/3 w-1/3 flex-col items-center justify-evenly border-2">
         <TextField label="Type your name" value={name} onChange={updateName} />
         <Button variant="contained" onClick={createProfile}>
           Start your adventure

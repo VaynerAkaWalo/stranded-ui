@@ -18,7 +18,7 @@ export default function ActionWidget() {
 
   return (
     <Widget header="Actions" width={2}>
-      <div className="p-4 grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 p-4">
         <div className="col-span-2 flex justify-center">
           <p>
             {left}/{max}

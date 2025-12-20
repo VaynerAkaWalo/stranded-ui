@@ -26,7 +26,7 @@ export default function LocationMap() {
   }
 
   return (
-    <div className={`w-1/2 grid gap-2 grid-cols-${Columns} grid-rows-${Rows}`}>
+    <div className={`grid w-1/2 gap-2 grid-cols-${Columns} grid-rows-${Rows}`}>
       {cells}
     </div>
   );

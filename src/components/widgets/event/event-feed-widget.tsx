@@ -11,7 +11,7 @@ export default function EventFeedWidget({ eventsToKeep = 12 }: EventFeedProps) {
 
   return (
     <Widget header="Loot" height={2}>
-      <div className={`p-3 grid grid-cols-2 grid-rows-${eventsToKeep}`}>
+      <div className={`grid grid-cols-2 p-3 grid-rows-${eventsToKeep}`}>
         {events
           .slice(Math.max(0, events.length - eventsToKeep), events.length)
           .map((event) => {

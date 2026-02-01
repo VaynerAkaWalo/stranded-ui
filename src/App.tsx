@@ -5,8 +5,6 @@ import { GlobalContext } from "@components/wrapper/global-context.tsx";
 import CreateProfile from "@components/profile/create-profile.tsx";
 import { createTheme, ThemeProvider } from "@mui/material";
 import HeaderSection from "@components/wrapper/header-section.tsx";
-import ProfileWidget from "@components/widgets/profile/profile-widget.tsx";
-import ActionWidget from "@components/widgets/action/action-widget.tsx";
 import EventFeedWidget from "@components/widgets/event/event-feed-widget.tsx";
 import LocationWidget from "./components/widgets/location/location-widget";
 
@@ -32,7 +30,7 @@ export default function App() {
 
   return (
     <ThemeProvider theme={darkTheme}>
-      <div className="flex min-h-screen flex-col bg-zinc-900 p-8">
+      <div className="flex min-h-screen flex-col bg-zinc-900">
         {isLoading && <LoadingPage />}
         {shouldShowCreateProfile() && <CreateProfile />}
         {shouldShowGame() && <Container />}
@@ -46,9 +44,7 @@ function Container() {
   return (
     <div className="flex flex-grow flex-col">
       <HeaderSection />
-      <div className="grid h-full flex-grow grid-cols-4 grid-rows-4 gap-6 py-10">
-        <ProfileWidget />
-        <ActionWidget />
+      <div className="grid h-full flex-grow grid-cols-4 grid-rows-4 gap-6 p-8">
         <EventFeedWidget eventsToKeep={13} />
         <LocationWidget />
       </div>

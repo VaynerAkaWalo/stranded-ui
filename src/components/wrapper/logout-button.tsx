@@ -13,9 +13,13 @@ export default function LogoutButton() {
   };
 
   return (
-    <Button className="ml-auto gap-3" variant="text" onClick={logout}>
-      <p className="">Logout</p>
-      <Logout />
+    <Button
+      className="ml-auto gap-2 rounded-lg px-4 py-2 font-bold normal-case text-stone-400 hover:bg-stone-800 hover:text-stone-200"
+      variant="text"
+      onClick={logout}
+    >
+      <span className="text-sm uppercase">Logout</span>
+      <Logout fontSize="small" />
     </Button>
   );
 }
